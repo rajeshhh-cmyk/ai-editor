@@ -47,6 +47,22 @@ SCENES.update({
                 "soft daylight, top view",
     "vaidya": "Indian lady ayurvedic doctor in a clinic checking the pulse of a middle-aged woman patient, herbs on desk",
 })
+SCENES.update({
+    "waist": "close-up of a yellow measuring tape around the waist of an Indian woman in a saree, tape shows 38 inches, "
+             "slim arms visible, at home, soft light",
+    "kneepain": "middle-aged Indian woman sitting on a sofa holding her painful knee with both hands, wincing, home "
+                "interior, soft daylight",
+    "snoring": "middle-aged Indian woman asleep in bed at night with mouth open snoring, dim bedside lamp, bedroom",
+    "hungry": "middle-aged Indian woman sitting at a dining table with an empty steel plate in front of her, pushing the "
+              "plate away, skipping lunch, sad face",
+    "nap": "middle-aged Indian woman in a saree sleeping on a sofa in the afternoon after lunch, sunlight through curtains",
+    "bp": "Indian doctor checking blood pressure of a middle-aged Indian woman with a BP cuff on her arm, clinic",
+    "sugar": "close-up of a glucometer blood sugar test on the finger of an Indian woman, clinic table",
+    "kadha": "Indian woman holding a cup of warm ayurvedic herbal kadha decoction, steam rising, kitchen, morning light",
+    "yogahome": "middle-aged Indian woman doing yoga on a mat in her living room, calm, morning light",
+    "clinic": "modern ayurveda clinic consultation room, Indian lady doctor in a white coat talking with a middle-aged "
+              "Indian woman patient across a desk, herbs jars on shelf",
+})
 NEG = "text, watermark, logo, letters, deformed hands, extra fingers, distorted face, cartoon, blurry, nsfw"
 
 
