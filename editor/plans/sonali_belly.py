@@ -15,14 +15,14 @@ B, R = "black", "red"
 BROLL = {  # Mixkit stock (free licence) + local AI stills (Indian / Ayurveda context)
     "hook": [("mixkit/mk_33086.mp4", 2.0, 0.55, 0), ("mixkit/mk_46698.mp4", 2.0, 0.5, 0)],
     "case": [("ai/belly_1.png", 0, 0.40, 0)],
-    "symptoms": [("ai/breathless_1.png", 0, 0.4, 0), ("ai/knee_2.png", 0, 0.5, 0), ("ai/drowsy_2.png", 0, 0.4, 0),
+    "symptoms": [("ai/breathless_1.png", 0, 0.4, 0), ("mixkit/mk_22223.mp4", 2.0, 0.5, 0), ("ai/drowsy_2.png", 0, 0.4, 0),
                  ("mixkit/mk_24683.mp4", 3.0, 0.45, 0)],
     "mistake": [("ai/fasting_2.png", 0, 0.45, 0), ("mixkit/mk_24055.mp4", 2.0, 0.45, 0)],
     "risk": [("mixkit/mk_33086.mp4", 9.0, 0.55, 0)],
-    "ayurveda": [("ai/vaidya_1.png", 0, 0.4, 0), ("ai/ayurveda_1.png", 0, 0.5, 0), ("mixkit/mk_40521.mp4", 1.0, 0.5, 0)],
+    "ayurveda": [("ai/vaidya_2.png", 0, 0.4, 0), ("ai/ayurveda_1.png", 0, 0.5, 0), ("mixkit/mk_40521.mp4", 1.0, 0.5, 0)],
     "solution": [("mixkit/mk_32754.mp4", 3.0, 0.45, 0), ("mixkit/mk_33066.mp4", 1.0, 0.45, 0)],
-    "experience": [("ai/vaidya_2.png", 0, 0.4, 0), ("ai/ayurveda_2.png", 0, 0.5, 0)],
-    "cta": [("ai/vaidya_1.png", 0, 0.4, 0)],
+    "experience": [("ai/ayurveda_2.png", 0, 0.5, 0), ("mixkit/mk_32754.mp4", 8.0, 0.45, 0)],
+    "cta": [("mixkit/mk_33066.mp4", 2.5, 0.45, 0)],
 }
 SPLIT_FRAC = {"hook": 1.0, "case": 1.0, "cta": 1.0}
 
