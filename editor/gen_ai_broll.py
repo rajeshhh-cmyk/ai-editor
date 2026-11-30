@@ -36,6 +36,17 @@ SCENES.update({
     "icsi": "ICSI procedure under microscope, fine glass micro-needle injecting a single sperm into a human egg cell held by a "
             "pipette, laboratory microscopy image, blue tint, educational",
 })
+SCENES.update({
+    "belly": "42 year old Indian housewife in a saree, slim arms but a protruding belly, measuring her waist with a tape "
+             "measure at home, worried expression",
+    "knee": "middle-aged Indian woman holding her painful knee while climbing stairs at home, wincing, warm light",
+    "breathless": "tired middle-aged Indian woman out of breath resting on a staircase railing, hand on chest",
+    "drowsy": "middle-aged Indian woman feeling very sleepy in the afternoon, yawning on a sofa at home",
+    "fasting": "Indian woman sitting at dining table with an empty plate, skipping lunch to lose weight, sad",
+    "ayurveda": "ayurvedic herbs and powders in brass bowls on a wooden table, triphala, guggul, turmeric, leaves, "
+                "soft daylight, top view",
+    "vaidya": "Indian lady ayurvedic doctor in a clinic checking the pulse of a middle-aged woman patient, herbs on desk",
+})
 NEG = "text, watermark, logo, letters, deformed hands, extra fingers, distorted face, cartoon, blurry, nsfw"
 
 

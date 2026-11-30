@@ -132,10 +132,15 @@ def main():
         if sec["name"] != "hook":
             flashes.append(round(sec_t0, 3))
     end_t0 = t_out
+    phone_window = None
+    for c in caps:
+        if getattr(P, "PHONE_CAP", None) and P.PHONE_CAP in c["text"]:
+            phone_window = [c["t0"], end_t0]
     segs.append({"s": END_TAIL[0], "e": END_TAIL[1], "z": "wide"})
     t_out += END_TAIL[1] - END_TAIL[0]
     ed = {"segments": segs, "captions": caps, "cards": cards, "flashes": flashes[:-1],  # no flash into CTA
           "split": modes, "broll": brolls, "raw": P.RAW, "hook_split_bg": P.HOOK_SPLIT_BG,
+          "brand": getattr(P, "BRAND", None), "phone_window": phone_window,
           "end": {"t0": round(end_t0, 3), "dur": round(END_TAIL[1] - END_TAIL[0], 3)}}
     json.dump(ed, open(os.path.join(WK, "edit.json"), "w"), ensure_ascii=False, indent=1)
     print(f"segments={len(segs)} total={t_out:.2f}s speech={end_t0:.2f}s cards={len(cards)} caps={len(caps)}")

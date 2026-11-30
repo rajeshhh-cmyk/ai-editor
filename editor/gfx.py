@@ -15,6 +15,7 @@ ORANGE = (236, 124, 36)
 GREEN = (92, 170, 60)
 PURPLE = (70, 40, 140)
 
+HANDLE = "@MATOSHREEIVF"  # set per client by render.py
 DEVA_SCALE = 1.08  # Hind reads slightly smaller than Poppins at equal size
 
 
@@ -157,7 +158,7 @@ def insta_icon(size, gradient=False):
 def handle_tag(icon=46, size=24):
     """White instagram glyph with @MATOSHREEIVF beneath (watermark)."""
     f = font("Poppins-SemiBold", size)
-    txt = "@MATOSHREEIVF"
+    txt = HANDLE
     tw = int(f.getlength(txt))
     w = max(tw, icon) + 8
     h = icon + size + 16
@@ -183,10 +184,55 @@ def footer():
 def end_handle(gradient=True, icon=150):
     ic = insta_icon(icon, gradient=gradient)
     f = font("Poppins-SemiBold", 38)
-    txt = "@MATOSHREEIVF"
+    txt = HANDLE
     tw = int(f.getlength(txt))
     w = max(tw, icon) + 10
     img = Image.new("RGBA", (w, icon + 95), (0, 0, 0, 0))
     img.alpha_composite(ic, ((w - icon) // 2, 0))
     ImageDraw.Draw(img).text(((w - tw) // 2, icon + 80), txt, font=f, fill=(255, 255, 255, 255), anchor="ls")
     return img
+
+
+def text_logo(name, sub, width=300, col=(255, 255, 255), accent=(214, 18, 214)):
+    """Name-plate logo for clients without a logo file: name + small tagline under an accent rule."""
+    S = 3
+    fn, fs = font("Poppins-Bold", 34 * S), font("Poppins-SemiBold", 15 * S)
+    tw = max(fn.getlength(name), fs.getlength(sub))
+    w, h = int(tw + 30 * S), int(78 * S)
+    im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, w - 1, h - 1], radius=14 * S, fill=(0, 0, 0, 105))
+    d.text((15 * S, 38 * S), name, font=fn, fill=col + (255,), anchor="ls")
+    d.line([(15 * S, 46 * S), (w - 15 * S, 46 * S)], fill=accent + (255,), width=3 * S)
+    d.text((15 * S, 68 * S), sub, font=fs, fill=col + (235,), anchor="ls")
+    r = width / w
+    return im.resize((width, int(h * r)), Image.LANCZOS)
+
+
+def phone_card(number, label="संपर्क करा", size=56):
+    """Call-to-action pill: green phone circle + number, label above."""
+    S = 3
+    fn, fl = font("Poppins-Bold", size * S), None
+    num = number if " " in number else f"{number[:5]} {number[5:]}"
+    tw = fn.getlength(num)
+    r = int(size * 0.75) * S
+    w, h = int(2 * r + 30 * S + tw + 40 * S), int(2 * r + 24 * S)
+    im = Image.new("RGBA", (w, h + int(size * 0.95) * S), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    top = int(size * 0.95) * S
+    lw = text_len(label, int(size * 0.62) * S)
+    d.rounded_rectangle([(w - lw) / 2 - 18 * S, 0, (w + lw) / 2 + 18 * S, top - 6 * S], radius=12 * S, fill=MAGENTA + (255,))
+    draw_text(d, (w - lw) / 2, top - 18 * S, label, int(size * 0.62) * S, WHITE + (255,))
+    d.rounded_rectangle([0, top, w - 1, top + h - 1], radius=h // 2, fill=(255, 255, 255, 255))
+    cx, cy = 12 * S + r, top + h // 2
+    d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(37, 180, 80, 255))
+    # handset glyph (classic call icon): ear piece top-left, mouth piece bottom-right, curved grip between
+    g = 2 * r
+    gl = Image.new("RGBA", (g, g), (0, 0, 0, 0)); gd = ImageDraw.Draw(gl)
+    t = int(g * 0.15)
+    R = int(g * 0.44); ox, oy = int(g * 0.70), int(g * 0.30)
+    gd.arc([ox - R, oy - R, ox + R, oy + R], start=90, end=180, fill="white", width=t)
+    gd.rounded_rectangle([int(g * 0.17), int(g * 0.20), int(g * 0.37), int(g * 0.42)], radius=int(g * 0.06), fill="white")
+    gd.rounded_rectangle([int(g * 0.58), int(g * 0.63), int(g * 0.80), int(g * 0.83)], radius=int(g * 0.06), fill="white")
+    im.alpha_composite(gl, (cx - r, cy - r))
+    d.text((cx + r + 22 * S, cy), num, font=fn, fill=BLACK + (255,), anchor="lm")
+    out = im.resize((w // S, im.height // S), Image.LANCZOS)
+    return shadow(out, radius=8, offset=(0, 5), alpha=120)

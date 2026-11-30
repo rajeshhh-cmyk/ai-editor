@@ -157,6 +157,7 @@ def full_windows(ed):
 
 
 def build_layers(ed, total):
+    gfx.HANDLE = (ed.get("brand") or {}).get("handle", "@MATOSHREEIVF")
     L = []
     end = ed["end"]["t0"]
     ft = gfx.footer()
@@ -382,8 +383,13 @@ def composite(ed, out_path, preview=False):
             layers.append(Layer(ci, cx - ci.width // 2, 760, 0.4 if i == 0 else t_low + 0.1, hb["t1"] + 0.1, anim="pop"))
         tint = np.zeros((H, W, 3), np.float32)
         tint[:, :W // 2] = hb["left"]; tint[:, W // 2:] = hb["right"]
-    lg = gfx.logo(270)
+    br = ed.get("brand") or {}
+    lg = gfx.text_logo(br["name"], br.get("sub", ""), 300) if br.get("logo") == "text" else gfx.logo(270)
     logo_l = Layer(lg, W - lg.width - 14, 14, 0, ed["end"]["t0"], anim=None)
+    if br.get("phone") and ed.get("phone_window"):
+        pc, pad = gfx.phone_card(br["phone"], br.get("phone_label", "संपर्क करा"))
+        a, b = ed["phone_window"]
+        layers.append(Layer(pc, (W - pc.width) // 2, 760 - pad, a, b, anim="pop"))
     end_t0, end_dur = ed["end"]["t0"], ed["end"]["dur"]
     eh_grad, eh_white = gfx.end_handle(True), gfx.end_handle(False)
     eg = np.asarray(eh_grad).astype(np.float32)
