@@ -146,7 +146,8 @@ def main():
           "split": modes, "broll": brolls, "raw": P.RAW, "hook_split_bg": P.HOOK_SPLIT_BG,
           "brand": getattr(P, "BRAND", None), "phone_window": phone_window,
           "end": {"t0": round(end_t0, 3), "dur": round(t_out - end_t0, 3)},
-          "framing": getattr(P, "FRAMING", None)}
+          "framing": getattr(P, "FRAMING", None),
+          "caption_y": getattr(P, "CAPTION_Y", None)}
     json.dump(ed, open(os.path.join(WK, "edit.json"), "w"), ensure_ascii=False, indent=1)
     print(f"segments={len(segs)} total={t_out:.2f}s speech={end_t0:.2f}s cards={len(cards)} caps={len(caps)}")
     for b in brolls:

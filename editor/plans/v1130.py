@@ -2,6 +2,8 @@
 RAW = "raw/1130.mp4"
 DB = "work/r1130_db.npy"
 
+CAPTION_Y = 1640  # keep captions clear of her mouth/chin in the pushed-down split framing
+
 B, R = "black", "red"
 
 # First ~5 s: background behind Ma'am split green | red at 60% with hook labels (normal vs low report)

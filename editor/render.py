@@ -184,7 +184,7 @@ def build_layers(ed, total):
         L.append(Layer(img, (W - img.width) // 2, y - pad, c["t0"], c["t1"], anim="pop"))
     for cp in ed["captions"]:
         p = gfx.pill(cp["text"], size=46)
-        L.append(Layer(p, (W - p.width) // 2, CAP_Y, cp["t0"], cp["t1"], anim="pop"))
+        L.append(Layer(p, (W - p.width) // 2, ed.get("caption_y") or CAP_Y, cp["t0"], cp["t1"], anim="pop"))
     return L
 
 
