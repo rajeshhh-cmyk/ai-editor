@@ -38,6 +38,8 @@ def run(cmd):
 def build_base(ed, preview=False):
     global RAW
     RAW = os.path.join(ROOT, ed.get("raw", "raw/C2215.MP4"))
+    for k, v in (ed.get("framing") or {}).items():
+        (SPLIT if k.startswith("split") else ZOOM)[k] = tuple(v)
     """Cut + per-segment framing -> base.mp4 (video only) and voice.wav."""
     segs = ed["segments"]
     sd = f"{WK}/shots"
@@ -57,7 +59,10 @@ def build_base(ed, preview=False):
             y = int(min(max(sh * cy - H * 0.40, 0), sh - H)) if z > 1 else 0
             frame_vf = f"scale={sw}:{sh}:flags=lanczos,crop={W}:{H}:{x}:{y}"
         d = sg['e'] - sg['s']
-        nfr = round(d * FPS)
+        hold = sg.get("hold", 0)
+        if hold:
+            frame_vf += f",tpad=stop_mode=clone:stop_duration={hold}"
+        nfr = round((d + hold) * FPS)
         run(["ffmpeg", "-v", "error", "-y", "-ss", f"{sg['s']:.3f}", "-i", RAW, "-t", f"{d:.3f}",
              "-vf", f"fps={FPS},{frame_vf},{ENHANCE},setsar=1",
              "-frames:v", str(nfr), "-an", "-c:v", "libx264", "-preset", "veryfast" if preview else "medium",
