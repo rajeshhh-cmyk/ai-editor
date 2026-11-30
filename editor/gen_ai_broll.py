@@ -28,6 +28,14 @@ SCENES = {
     "m4_b": "young Indian mother breastfeeding her newborn baby in a hospital bed, covered with a soft shawl, peaceful, "
             "modest, medicine strips on bedside table",
 }
+SCENES.update({
+    "sperm_egg": "scientific 3D medical illustration of many healthy sperm cells swimming toward a large glowing human egg cell, "
+                 "microscopic view, soft blue and pink light, clean, educational",
+    "sperm_few": "scientific 3D medical illustration of only a few slow sperm cells far away from a large human egg cell, "
+                 "empty space, microscopic view, muted blue tones, educational",
+    "icsi": "ICSI procedure under microscope, fine glass micro-needle injecting a single sperm into a human egg cell held by a "
+            "pipette, laboratory microscopy image, blue tint, educational",
+})
 NEG = "text, watermark, logo, letters, deformed hands, extra fingers, distorted face, cartoon, blurry, nsfw"
 
 

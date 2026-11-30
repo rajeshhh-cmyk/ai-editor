@@ -36,6 +36,8 @@ def run(cmd):
 
 
 def build_base(ed, preview=False):
+    global RAW
+    RAW = os.path.join(ROOT, ed.get("raw", "raw/C2215.MP4"))
     """Cut + per-segment framing -> base.mp4 (video only) and voice.wav."""
     segs = ed["segments"]
     sd = f"{WK}/shots"
@@ -291,6 +293,61 @@ def flash_frame(frame, k):
     frame[:] = frame * (1 - a) + warm * a
 
 
+def hook_masks(ed):
+    """Person masks for the split-background hook frames (DeepLabV3), saved at half resolution."""
+    hb = ed.get("hook_split_bg")
+    if not hb:
+        return None
+    path = f"{WK}/hook_masks.npy"
+    n = int((hb["t1"] + hb["fade"]) * FPS) + 2
+    if os.path.exists(path) and "--reuse-masks" in sys.argv:
+        return np.load(path)
+    import person_mask
+    dec = subprocess.Popen(["ffmpeg", "-v", "quiet", "-i", f"{WK}/base.mp4", "-frames:v", str(n), "-f", "rawvideo",
+                            "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    out = []
+    while True:
+        buf = dec.stdout.read(W * H * 3)
+        if len(buf) < W * H * 3:
+            break
+        im = Image.fromarray(np.frombuffer(buf, np.uint8).reshape(H, W, 3))
+        m = person_mask.mask(im, work_h=720)
+        out.append((np.asarray(Image.fromarray((m * 255).astype(np.uint8)).resize((W // 2, H // 2))))) 
+        if len(out) % 30 == 0:
+            print(f"  mask {len(out)}/{n}", flush=True)
+    arr = np.stack(out); np.save(path, arr)
+    return arr
+
+
+def split_labels(hb):
+    """Two pop-in labels (✓ normal on green half, ✗ low on red half)."""
+    from PIL import ImageDraw
+    res = []
+    for side, (txt, col) in enumerate(zip(hb["labels"], [hb["left"], hb["right"]])):
+        S = 3
+        f = gfx.font("Poppins-Bold", 40 * S)
+        words = txt.split(" ", 1)
+        lw = max(f.getlength(w) for w in words)
+        w, h = int(lw + 40 * S), int(110 * S + 2 * 52 * S)
+        im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+        cx, r = w // 2, 48 * S
+        d.ellipse([cx - r, 4 * S, cx + r, 4 * S + 2 * r], fill=tuple(col) + (255,), outline=(255, 255, 255, 255), width=5 * S)
+        cy = 4 * S + r
+        if side == 0:
+            d.line([(cx - 22 * S, cy), (cx - 6 * S, cy + 18 * S), (cx + 24 * S, cy - 18 * S)], fill="white", width=10 * S)
+        else:
+            d.line([(cx - 18 * S, cy - 18 * S), (cx + 18 * S, cy + 18 * S)], fill="white", width=10 * S)
+            d.line([(cx - 18 * S, cy + 18 * S), (cx + 18 * S, cy - 18 * S)], fill="white", width=10 * S)
+        y = 4 * S + 2 * r + 14 * S
+        for wd in words:
+            tw = f.getlength(wd)
+            d.text(((w - tw) / 2 + 3 * S, y + 3 * S), wd, font=f, fill=(0, 0, 0, 140))
+            d.text(((w - tw) / 2, y), wd, font=f, fill=(255, 255, 255, 255))
+            y += 52 * S
+        res.append(im.resize((w // S, h // S), Image.LANCZOS))
+    return res
+
+
 def composite(ed, out_path, preview=False):
     info = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
                            f"{WK}/base.mp4"], capture_output=True, text=True).stdout
@@ -310,6 +367,15 @@ def composite(ed, out_path, preview=False):
     ed["end"]["t0"] = snap(ed["end"]["t0"])
     layers = build_layers(ed, total)
     band = Band(ed)
+    hb = ed.get("hook_split_bg")
+    hmasks = hook_masks(ed)
+    if hb:
+        lab = split_labels(hb)
+        t_low = next((c["t0"] for c in ed["captions"] if c["text"].startswith("while")), 2.5)
+        layers.append(Layer(lab[0], 270 - lab[0].width // 2, 560, 0.25, hb["t1"] + 0.1, anim="pop"))
+        layers.append(Layer(lab[1], 810 - lab[1].width // 2, 560, t_low, hb["t1"] + 0.1, anim="pop"))
+        tint = np.zeros((H, W, 3), np.float32)
+        tint[:, :W // 2] = hb["left"]; tint[:, W // 2:] = hb["right"]
     lg = gfx.logo(270)
     logo_l = Layer(lg, W - lg.width - 14, 14, 0, ed["end"]["t0"], anim=None)
     end_t0, end_dur = ed["end"]["t0"], ed["end"]["dur"]
@@ -336,6 +402,10 @@ def composite(ed, out_path, preview=False):
         fr[..., 2] *= 0.985
         lum = fr.mean(-1, keepdims=True)
         fr = lum + (fr - lum) * 1.10
+        if hb and hmasks is not None and t < hb["t1"] + hb["fade"] and n < len(hmasks):
+            a = hb["opacity"] * (1 if t < hb["t1"] else 1 - (t - hb["t1"]) / hb["fade"])
+            mk = np.asarray(Image.fromarray(hmasks[n]).resize((W, H), Image.BILINEAR)).astype(np.float32)[..., None] / 255
+            fr = fr * mk + (fr * (1 - a) + tint * a) * (1 - mk)
         if t < end_t0:
             band.draw(fr, t)
             for ly in layers + [logo_l]:
