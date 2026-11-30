@@ -6,12 +6,13 @@ B, R = "black", "red"
 
 # First ~5 s: background behind Ma'am split green | red at 60% with hook labels (normal vs low report)
 HOOK_SPLIT_BG = {"t1": 5.0, "fade": 0.4, "opacity": 0.6, "left": [34, 170, 70], "right": [222, 34, 44],
-                 "labels": ["NORMAL REPORT", "LOW COUNT"], "marks": ["✓", "✗"]}
+                 "labels": ["NORMAL REPORT", "LOW COUNT"], "marks": ["✓", "✗"],
+                 "cards": ["reports/card_normal.png", "reports/card_low.png"]}  # user-supplied reports (PII blurred)
 
 # Top band: Mixkit stock (free licence, no attribution) + local AI illustrations + Matoshree reception for CTA
 BROLL = {
-    "normal": [("mixkit/mk_23618.mp4", 2.0, 0.45, 0), ("ai/sperm_egg_2.png", 0, 0.5, 0)],
-    "low": [("mixkit/mk_8751.mp4", 3.0, 0.45, 0), ("mixkit/mk_25585.mp4", 2.0, 0.40, 0)],
+    "normal": [("reports/band_normal.png", 0, 0.5, 0), ("mixkit/mk_23618.mp4", 2.0, 0.45, 0), ("ai/sperm_egg_2.png", 0, 0.5, 0)],
+    "low": [("reports/band_low.png", 0, 0.5, 0), ("mixkit/mk_8751.mp4", 3.0, 0.45, 0), ("mixkit/mk_25585.mp4", 2.0, 0.40, 0)],
     "causes": [("mixkit/mk_36446.mp4", 4.0, 0.40, 0), ("mixkit/mk_22735.mp4", 1.0, 0.50, 0),
                ("mixkit/mk_25251.mp4", 3.0, 0.40, 0)],
     "fix": [("mixkit/mk_4624.mp4", 2.0, 0.45, 0), ("ai/icsi_2.png", 0, 0.5, 0), ("mixkit/mk_46749.mp4", 3.0, 0.45, 0)],

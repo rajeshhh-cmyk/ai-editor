@@ -376,6 +376,10 @@ def composite(ed, out_path, preview=False):
         t_low = next((c["t0"] for c in ed["captions"] if c["text"].startswith("while")), 2.5)
         layers.append(Layer(lab[0], 270 - lab[0].width // 2, 345, 0.25, hb["t1"] + 0.1, anim="pop"))
         layers.append(Layer(lab[1], 810 - lab[1].width // 2, 345, t_low, hb["t1"] + 0.1, anim="pop"))
+        for i, f in enumerate(hb.get("cards", [])):
+            ci = Image.open(os.path.join(ROOT, "broll", f)).convert("RGBA")
+            cx = 205 if i == 0 else W - 205
+            layers.append(Layer(ci, cx - ci.width // 2, 760, 0.4 if i == 0 else t_low + 0.1, hb["t1"] + 0.1, anim="pop"))
         tint = np.zeros((H, W, 3), np.float32)
         tint[:, :W // 2] = hb["left"]; tint[:, W // 2:] = hb["right"]
     lg = gfx.logo(270)
