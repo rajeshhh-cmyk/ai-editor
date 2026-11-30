@@ -10,11 +10,11 @@ HOOK_SPLIT_BG = {"t1": 5.0, "fade": 0.4, "opacity": 0.6, "left": [34, 170, 70], 
 
 # Top band: Mixkit stock (free licence, no attribution) + local AI illustrations + Matoshree reception for CTA
 BROLL = {
-    "normal": [("mixkit/mk_23618.mp4", 2.0, 0.45, 0), ("ai/sperm_egg_1.png", 0, 0.5, 0)],
-    "low": [("ai/sperm_few_1.png", 0, 0.5, 0), ("mixkit/mk_8751.mp4", 3.0, 0.45, 0)],
+    "normal": [("mixkit/mk_23618.mp4", 2.0, 0.45, 0), ("ai/sperm_egg_2.png", 0, 0.5, 0)],
+    "low": [("mixkit/mk_8751.mp4", 3.0, 0.45, 0), ("mixkit/mk_25585.mp4", 2.0, 0.40, 0)],
     "causes": [("mixkit/mk_36446.mp4", 4.0, 0.40, 0), ("mixkit/mk_22735.mp4", 1.0, 0.50, 0),
                ("mixkit/mk_25251.mp4", 3.0, 0.40, 0)],
-    "fix": [("mixkit/mk_4624.mp4", 2.0, 0.45, 0), ("ai/icsi_1.png", 0, 0.5, 0), ("mixkit/mk_46749.mp4", 3.0, 0.45, 0)],
+    "fix": [("mixkit/mk_4624.mp4", 2.0, 0.45, 0), ("ai/icsi_2.png", 0, 0.5, 0), ("mixkit/mk_46749.mp4", 3.0, 0.45, 0)],
     "father": [("mixkit/mk_12913.mp4", 0.5, 0.40, 0), ("mixkit/mk_14391.mp4", 4.0, 0.50, 0)],
     "cta": [("src/VID-20240604-WA0135.mp4", 2.0, 0.45, 0), ("src/IMG_20240404_175017.jpg", 0.0, 0.40, 0)],
 }
