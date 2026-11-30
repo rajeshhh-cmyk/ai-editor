@@ -63,7 +63,7 @@ def build_base(ed, preview=False):
         if hold:
             frame_vf += f",tpad=stop_mode=clone:stop_duration={hold}"
         nfr = round((d + hold) * FPS)
-        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{sg['s']:.3f}", "-i", RAW, "-t", f"{d:.3f}",
+        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{sg['s']:.3f}", "-t", f"{d:.3f}", "-i", RAW,
              "-vf", f"fps={FPS},{frame_vf},{ENHANCE},setsar=1",
              "-frames:v", str(nfr), "-an", "-c:v", "libx264", "-preset", "veryfast" if preview else "medium",
              "-crf", "14", "-pix_fmt", "yuv420p", f"{sd}/{i:03d}.mp4"])
@@ -392,9 +392,9 @@ def composite(ed, out_path, preview=False):
     lg = gfx.text_logo(br["name"], br.get("sub", ""), 300) if br.get("logo") == "text" else gfx.logo(270)
     logo_l = Layer(lg, W - lg.width - 14, 14, 0, ed["end"]["t0"], anim=None)
     if br.get("phone") and ed.get("phone_window"):
-        pc, pad = gfx.phone_card(br["phone"], br.get("phone_label", "संपर्क करा"))
+        pc, pad = gfx.phone_card(br["phone"], br.get("phone_label", "संपर्क करा"), size=76)
         a, b = ed["phone_window"]
-        layers.append(Layer(pc, (W - pc.width) // 2, 760 - pad, a, b, anim="pop"))
+        layers.append(Layer(pc, (W - pc.width) // 2, 660 - pad, a, b, anim="pop"))
     end_t0, end_dur = ed["end"]["t0"], ed["end"]["dur"]
     eh_grad, eh_white = gfx.end_handle(True), gfx.end_handle(False)
     eg = np.asarray(eh_grad).astype(np.float32)

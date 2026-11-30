@@ -5,7 +5,7 @@ THR = -31.0           # this room's noise floor is higher than the Matoshree set
 HOOK_SPLIT_BG = None
 BRAND = {"logo": "text", "name": "Dr. Sonali Sawant", "sub": "Ayurveda  |  Women's Health",
          "handle": "@DR__SONALI__SAWANT", "phone": "7710816444", "phone_label": "स्क्रीनवरील नंबरवर संपर्क करा"}
-PHONE_CAP = "स्क्रीनवरती"
+PHONE_CAP = "त्रास होत असेल"  # number pops in as she leads into "स्क्रीनवरती दिलेल्या नंबरवरती"
 # raw is already a tight medium close-up (face ~x0.54, y0.33): push down for split, light punch-ins otherwise
 FRAMING = {"wide": [1.0, 0.5, 0.40], "close": [1.16, 0.54, 0.36],
            "split": [1.0, 0, 470], "splitc": [1.14, 125, 390]}
