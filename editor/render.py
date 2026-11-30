@@ -165,8 +165,12 @@ def build_layers(ed, total):
     hd = gfx.handle_tag()
     for m in ed.get("split", []):
         L.append(Layer(hd, 40, 1255, m["t0"], m["t1"], anim="fade"))
+    hb = ed.get("hook_split_bg")
     for a, b in full_windows(ed):
-        L.append(Layer(hd, W - hd.width - 34, 560, a, b, anim="fade"))
+        if hb and a < hb["t1"] + hb["fade"]:
+            a = hb["t1"] + hb["fade"]
+        if b > a:
+            L.append(Layer(hd, W - hd.width - 34, 560, a, b, anim="fade"))
     for c in ed["cards"]:
         lines = [[(t, COLORS[col]) for t, col in ln] for ln in c["lines"]]
         img, pad = gfx.card(lines, size=c.get("size", 60))
@@ -320,30 +324,28 @@ def hook_masks(ed):
 
 
 def split_labels(hb):
-    """Two pop-in labels (✓ normal on green half, ✗ low on red half)."""
+    """Two single-line pop-in labels: (✓) NORMAL on green half, (✗) LOW COUNT on red half."""
     from PIL import ImageDraw
     res = []
     for side, (txt, col) in enumerate(zip(hb["labels"], [hb["left"], hb["right"]])):
         S = 3
-        f = gfx.font("Poppins-Bold", 40 * S)
-        words = txt.split(" ", 1)
-        lw = max(f.getlength(w) for w in words)
-        w, h = int(lw + 40 * S), int(110 * S + 2 * 52 * S)
+        size = 44
+        f = gfx.font("Poppins-Bold", size * S)
+        r = 30 * S
+        tw = f.getlength(txt)
+        while tw + 2 * r + 30 * S > 520 * S:  # keep inside its half
+            size -= 2; f = gfx.font("Poppins-Bold", size * S); tw = f.getlength(txt)
+        w, h = int(2 * r + 18 * S + tw + 24 * S), int(2 * r + 12 * S)
         im = Image.new("RGBA", (w, h), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-        cx, r = w // 2, 48 * S
-        d.ellipse([cx - r, 4 * S, cx + r, 4 * S + 2 * r], fill=tuple(col) + (255,), outline=(255, 255, 255, 255), width=5 * S)
-        cy = 4 * S + r
+        d.rounded_rectangle([0, 0, w - 1, h - 1], radius=h // 2, fill=(0, 0, 0, 120))
+        cx, cy = 6 * S + r, h // 2
+        d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=tuple(col) + (255,), outline=(255, 255, 255, 255), width=4 * S)
         if side == 0:
-            d.line([(cx - 22 * S, cy), (cx - 6 * S, cy + 18 * S), (cx + 24 * S, cy - 18 * S)], fill="white", width=10 * S)
+            d.line([(cx - 13 * S, cy), (cx - 3 * S, cy + 11 * S), (cx + 14 * S, cy - 11 * S)], fill="white", width=7 * S)
         else:
-            d.line([(cx - 18 * S, cy - 18 * S), (cx + 18 * S, cy + 18 * S)], fill="white", width=10 * S)
-            d.line([(cx - 18 * S, cy + 18 * S), (cx + 18 * S, cy - 18 * S)], fill="white", width=10 * S)
-        y = 4 * S + 2 * r + 14 * S
-        for wd in words:
-            tw = f.getlength(wd)
-            d.text(((w - tw) / 2 + 3 * S, y + 3 * S), wd, font=f, fill=(0, 0, 0, 140))
-            d.text(((w - tw) / 2, y), wd, font=f, fill=(255, 255, 255, 255))
-            y += 52 * S
+            for dx in (1, -1):
+                d.line([(cx - 11 * S, cy - 11 * S * dx), (cx + 11 * S, cy + 11 * S * dx)], fill="white", width=7 * S)
+        d.text((cx + r + 14 * S, cy), txt, font=f, fill=(255, 255, 255, 255), anchor="lm")
         res.append(im.resize((w // S, h // S), Image.LANCZOS))
     return res
 
@@ -372,8 +374,8 @@ def composite(ed, out_path, preview=False):
     if hb:
         lab = split_labels(hb)
         t_low = next((c["t0"] for c in ed["captions"] if c["text"].startswith("while")), 2.5)
-        layers.append(Layer(lab[0], 270 - lab[0].width // 2, 560, 0.25, hb["t1"] + 0.1, anim="pop"))
-        layers.append(Layer(lab[1], 810 - lab[1].width // 2, 560, t_low, hb["t1"] + 0.1, anim="pop"))
+        layers.append(Layer(lab[0], 270 - lab[0].width // 2, 345, 0.25, hb["t1"] + 0.1, anim="pop"))
+        layers.append(Layer(lab[1], 810 - lab[1].width // 2, 345, t_low, hb["t1"] + 0.1, anim="pop"))
         tint = np.zeros((H, W, 3), np.float32)
         tint[:, :W // 2] = hb["left"]; tint[:, W // 2:] = hb["right"]
     lg = gfx.logo(270)

@@ -6,7 +6,7 @@ B, R = "black", "red"
 
 # First ~5 s: background behind Ma'am split green | red at 60% with hook labels (normal vs low report)
 HOOK_SPLIT_BG = {"t1": 5.0, "fade": 0.4, "opacity": 0.6, "left": [34, 170, 70], "right": [222, 34, 44],
-                 "labels": ["NORMAL REPORT", "LOW COUNT REPORT"], "marks": ["✓", "✗"]}
+                 "labels": ["NORMAL REPORT", "LOW COUNT"], "marks": ["✓", "✗"]}
 
 # Top band: Mixkit stock (free licence, no attribution) + local AI illustrations + Matoshree reception for CTA
 BROLL = {
